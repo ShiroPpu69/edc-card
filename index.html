@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EDC Emergency Info Card Generator</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="control-panel" aria-labelledby="app-title">
+        <div class="brand-block">
+          <p class="kicker">ID-1 / 85.60mm x 53.98mm</p>
+          <h1 id="app-title">EDC Emergency Card</h1>
+          <p class="subtitle">随身紧急信息卡生成器</p>
+        </div>
+
+        <div class="privacy-alert">
+          <strong>隐私提醒</strong>
+          <span>不要填写身份证号、护照号、银行卡号、详细家庭住址等高敏感信息。</span>
+        </div>
+
+        <div id="limitWarning" class="limit-warning" hidden></div>
+
+        <form id="cardForm" class="card-form" autocomplete="on">
+          <fieldset>
+            <legend>Card Style</legend>
+            <div class="style-options" role="radiogroup" aria-label="Card style">
+              <label class="style-chip">
+                <input type="radio" name="style" value="black" checked />
+                <span>Tactical Black</span>
+              </label>
+              <label class="style-chip">
+                <input type="radio" name="style" value="green" />
+                <span>Field Green</span>
+              </label>
+              <label class="style-chip">
+                <input type="radio" name="style" value="grey" />
+                <span>Minimal Grey</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-grid">
+            <label>
+              <span>姓名 / Name</span>
+              <input name="name" type="text" placeholder="ZHANG SAN / Alex Chen" />
+            </label>
+            <label>
+              <span>手机号 / Phone</span>
+              <input name="phone" type="tel" placeholder="+86 190 0000 0000" />
+            </label>
+            <label>
+              <span>紧急联系人 / ICE Contact</span>
+              <input name="iceContact" type="text" placeholder="LI SI / Partner" />
+            </label>
+            <label>
+              <span>紧急联系人电话 / ICE Phone</span>
+              <input name="icePhone" type="tel" placeholder="+86 138 0000 0000" />
+            </label>
+            <label>
+              <span>血型 / Blood Type</span>
+              <input name="bloodType" type="text" placeholder="O+ / A-" />
+            </label>
+            <label>
+              <span>国籍 / Nationality</span>
+              <input name="nationality" type="text" placeholder="China / 中国" />
+            </label>
+            <label>
+              <span>语言 / Languages</span>
+              <input name="languages" type="text" placeholder="Chinese, English, Japanese" />
+            </label>
+            <label>
+              <span>邮箱 / Email</span>
+              <input name="email" type="email" placeholder="name@example.com" />
+            </label>
+            <label class="span-2">
+              <span>过敏史 / Allergies</span>
+              <textarea name="allergies" rows="2" placeholder="Penicillin / Seafood / None known"></textarea>
+            </label>
+            <label class="span-2">
+              <span>基础疾病 / Medical Conditions</span>
+              <textarea name="conditions" rows="2" placeholder="Asthma / Diabetes / Hypertension"></textarea>
+            </label>
+            <label class="span-2">
+              <span>常用药物 / Medications</span>
+              <textarea name="medications" rows="2" placeholder="Insulin / Inhaler / Daily medication"></textarea>
+            </label>
+            <label class="span-2">
+              <span>备注 / Notes</span>
+              <textarea name="notes" rows="3" placeholder="Emergency instructions, hotel, temporary local contact..."></textarea>
+            </label>
+          </div>
+        </form>
+      </section>
+
+      <section class="preview-panel" aria-label="Card preview">
+        <div class="preview-toolbar">
+          <div>
+            <p class="kicker">Live Preview</p>
+            <h2>正面 / 背面</h2>
+          </div>
+          <div class="actions">
+            <button id="downloadFront" type="button">下载正面 PNG</button>
+            <button id="downloadBack" type="button">下载背面 PNG</button>
+            <button id="printCards" type="button" class="accent">打印卡片</button>
+          </div>
+        </div>
+
+        <div class="cards-stage">
+          <article id="frontCard" class="edc-card front-card theme-black" aria-label="Front card preview">
+            <div class="card-inner">
+              <header class="card-header">
+                <div>
+                  <p>EMERGENCY INFO</p>
+                  <h3>EDC ID CARD</h3>
+                </div>
+                <span class="tag">ICE</span>
+              </header>
+              <div class="info-stack" data-side="front"></div>
+              <footer class="card-footer">
+                <p>If found or in emergency, please contact ICE.</p>
+              </footer>
+            </div>
+          </article>
+
+          <article id="backCard" class="edc-card back-card theme-black" aria-label="Back card preview">
+            <div class="card-inner">
+              <header class="card-header">
+                <div>
+                  <p>MEDICAL DATA</p>
+                  <h3>EMERGENCY USE</h3>
+                </div>
+                <span class="tag">MED</span>
+              </header>
+              <div class="info-stack medical-stack" data-side="back"></div>
+              <footer class="card-footer compact">
+                <p>Generated Emergency Card / Not an official ID</p>
+              </footer>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <section id="printSheet" class="print-sheet" aria-hidden="true">
+      <div class="print-cut">
+        <article id="printFront" class="edc-card front-card theme-black"></article>
+      </div>
+      <div class="print-cut">
+        <article id="printBack" class="edc-card back-card theme-black"></article>
+      </div>
+    </section>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
