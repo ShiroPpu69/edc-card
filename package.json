@@ -1,6 +1,7 @@
 {
   "name": "edc-card",
   "version": "1.0.0",
+  "description": "A tactical-style printable EDC emergency information card generator built with Next.js, supporting ISO ID-1 card size, bilingual fields, PNG export, and A4 print layouts.",
   "private": true,
   "scripts": {
     "dev": "next dev",
